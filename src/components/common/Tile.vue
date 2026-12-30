@@ -1,5 +1,5 @@
 <template lang="html">
-  <v-list-item>
+  <v-list-item class="process-tile">
     <template v-slot:prepend>
       <v-checkbox-btn
         hide-details
@@ -8,13 +8,13 @@
       ></v-checkbox-btn>
     </template>
 
-    <v-list-item-title>
-      <CircusTitle :process="process"></CircusTitle>
+    <v-list-item-title class="process-tile-title">
+      <CircusTitle :process="process" stacked></CircusTitle>
     </v-list-item-title>
 
     <template v-slot:append>
       <ProcessState :state="process.statename"></ProcessState>
-      <v-btn-group density="compact" class="ml-2">
+      <v-btn-group density="compact">
         <v-btn variant="flat" icon @click="restartProcess(process)">
           <v-icon color="green">
             <template v-if="process.running">mdi-autorenew</template>
@@ -119,7 +119,27 @@ const viewDetails = (process) => {
   opacity: 0;
 }
 
-:deep(.v-list-item__content) {
-  min-width: fit-content;
+.process-tile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+}
+
+.process-tile :deep(.v-list-item__content) {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+.process-tile-title {
+  overflow: visible;
+}
+
+.process-tile :deep(.v-list-item__append) {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 0.5rem;
+  margin-inline-start: auto;
+  max-width: 100%;
 }
 </style>
