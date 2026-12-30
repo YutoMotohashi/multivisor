@@ -8,7 +8,9 @@
       ></v-checkbox-btn>
     </template>
 
-    <v-list-item-title>{{ process.name }}</v-list-item-title>
+    <v-list-item-title>
+      <CircusTitle :process="process"></CircusTitle>
+    </v-list-item-title>
 
     <template v-slot:append>
       <ProcessState :state="process.statename"></ProcessState>
@@ -70,6 +72,7 @@
 </template>
 
 <script setup>
+import CircusTitle from "@/components/process/CircusTitle.vue";
 import ProcessState from "./State";
 import { useAppStore } from "@/stores/app";
 

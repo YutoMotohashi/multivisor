@@ -18,7 +18,7 @@ from gevent import joinall, sleep, spawn
 from supervisor.states import RUNNING_STATES
 from supervisor.xmlrpc import Faults
 
-from . import zerorpc
+from . import circus, zerorpc
 from .util import filter_patterns, parse_dict, sanitize_url
 
 log = logging.getLogger("multivisor")
@@ -192,6 +192,9 @@ class Supervisor(dict):
         for proc in procInfo:
             process = Process(self, parse_dict(proc))
             processes[process["uid"]] = process
+        circus_url = os.environ.get("MULTIVISOR_CIRCUS_URL")
+        if circus_url:
+            circus.enrich_processes(processes.values(), circus_url)
         return info
 
     def update_info(self, info):

@@ -14,6 +14,9 @@
         show-select
         item-key="uid"
       >
+        <template v-slot:item.name="{ item }">
+          <CircusTitle :process="item"></CircusTitle>
+        </template>
         <template v-slot:item.statename="{ item }">
           <v-chip
             label
@@ -88,6 +91,7 @@
 </template>
 
 <script setup>
+import CircusTitle from "@/components/process/CircusTitle.vue";
 import { stateColorMap } from "@/multivisor";
 
 import { useAppStore } from "@/stores/app";

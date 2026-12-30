@@ -176,6 +176,14 @@ as flask sessions module needs some secret value to create secure session.
 You can generate some random hash easily using python:
 `python -c 'import os; import binascii; print(binascii.hexlify(os.urandom(32)))'`
 
+#### Circus links
+
+Set `MULTIVISOR_CIRCUS_URL` in the web server environment to display links
+to process GUIs from a Circus service registry. Use the registry's base URL
+(for example, `http://circus.example`). The registry matches the supervisor host
+and process name. Multivisor still shows processes when their mapping is
+missing or the registry is unavailable.
+
 ### CLI
 
 The multivisor CLI is an optional component which can be installed with:

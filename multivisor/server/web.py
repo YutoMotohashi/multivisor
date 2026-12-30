@@ -18,7 +18,6 @@ from flask import (
     send_from_directory,
     session,
 )
-from flask_cors import CORS
 from gevent import queue, sleep
 from gevent.pywsgi import WSGIServer
 from werkzeug.debug import DebuggedApplication
@@ -33,7 +32,6 @@ from .util import is_login_valid, login_required
 log = logging.getLogger("multivisor")
 
 app = Flask(__name__, static_folder="./dist/assets", template_folder="./dist")
-CORS(app)
 
 
 @app.route("/api/admin/reload")
