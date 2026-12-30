@@ -416,7 +416,7 @@ class Process(dict):
 
 
 def load_config(config_file):
-    parser = ConfigParser()
+    parser = ConfigParser(interpolation=None)
     parser.read(config_file)
     dft_global = dict(name="multivisor")
 
